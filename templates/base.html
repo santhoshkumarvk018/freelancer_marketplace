@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}FreelanceHub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}" class="logo" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+            <img src="{% static 'images/logo.png' %}" alt="" style="height: 40px; width: auto;">
+            <span style="font-weight: 800; font-size: 1.5rem; color: var(--secondary-color); letter-spacing: -0.5px;">FreelanceHub</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'jobs:browse_jobs' %}">Browse Jobs</a></li>
+            <li><a href="{% url 'jobs:categories' %}">Categories</a></li>
+            <li><a href="#">How It Works</a></li>
+        </ul>
+        <div class="nav-actions">
+            {% if user.is_authenticated %}
+                <!-- Notifications Bell -->
+                <div class="notification-wrapper" style="position: relative; margin-right: 1.5rem;">
+                    <div id="notif-trigger" style="cursor: pointer;">
+                        <i class="fas fa-bell" style="font-size: 1.2rem; color: var(--text-primary);"></i>
+                        {% if unread_notifications_count > 0 %}
+                            <span style="position: absolute; top: -5px; right: -8px; background: #ef4444; color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 50%; font-weight: 800;">{{ unread_notifications_count }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Dropdown -->
+                    <div id="notif-dropdown" style="display: none; position: absolute; top: 45px; right: 0; width: 320px; background: white; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid var(--border-color); z-index: 1001; padding: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                            <h4 style="margin: 0; font-size: 0.9rem;">Notifications</h4>
+                            <a href="#" style="font-size: 0.75rem; color: var(--primary-color); text-decoration: none;">Mark all as read</a>
+                        </div>
+                        <div style="max-height: 300px; overflow-y: auto;">
+                            {% for notif in recent_notifications %}
+                                <a href="{{ notif.link }}" style="display: block; padding: 0.8rem; border-radius: 8px; text-decoration: none; color: inherit; transition: background 0.2s; {% if not notif.is_read %}background: #F0FDFA;{% endif %} margin-bottom: 0.5rem;">
+                                    <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.2rem;">{{ notif.message }}</div>
+                                    <div style="font-size: 0.7rem; color: var(--text-secondary);">{{ notif.created_at|timesince }} ago</div>
+                                </a>
+                            {% empty %}
+                                <div style="text-align: center; padding: 2rem; color: var(--text-secondary); font-size: 0.9rem;">No new notifications</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    const trigger = document.getElementById('notif-trigger');
+                    const dropdown = document.getElementById('notif-dropdown');
+                    if(trigger && dropdown) {
+                        trigger.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
+                        });
+                        document.addEventListener('click', () => {
+                            dropdown.style.display = 'none';
+                        });
+                        dropdown.addEventListener('click', (e) => e.stopPropagation());
+                    }
+                </script>
+
+                <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline">Dashboard</a>
+                <form action="{% url 'accounts:logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline" style="border: none; background: transparent; cursor: pointer;">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" style="text-decoration: none; color: var(--text-primary); font-weight: 500;">Log In</a>
+                <a href="{% url 'accounts:register' %}" class="login-btn">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+            <div class="messages" style="padding: 1rem 10%;">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" style="padding: 1rem; border-radius: 8px; margin-bottom: 1rem; background: var(--bg-alt); border: 1px solid var(--border-color); color: var(--text-primary);">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="{% url 'home' %}" class="logo" style="color: white; margin-bottom: 1.5rem; display: flex;">
+                    FreelanceHub
+                </a>
+                <p style="color: #9CA3AF; font-size: 0.95rem; line-height: 1.6;">The world's leading marketplace for high-end professional talent. We connect businesses with the best freelancers globally to get more done.</p>
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-facebook"></i></a>
+                    <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'jobs:browse_jobs' %}">Browse Jobs</a></li>
+                    <li><a href="{% url 'jobs:categories' %}">Categories</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Center</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <p style="color: #9CA3AF; font-size: 0.9rem; margin-bottom: 1.5rem;">Get the latest updates and tips delivered to your inbox.</p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="email" placeholder="Enter email" style="background: #2D3E50; border: none; padding: 0.8rem; border-radius: 8px; color: white; flex: 1;">
+                    <button type="button" style="background: var(--primary-color); color: white; border: none; padding: 0.8rem 1.2rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Join</button>
+                </div>
+            </div>
+        </div>
+        <div style="border-top: 1px solid #2D3E50; margin-top: 4rem; padding-top: 2rem; display: flex; justify-content: space-between; color: #6B7280; font-size: 0.85rem;">
+            <p>© 2026 FreelanceHub. All rights reserved.</p>
+            <div style="display: flex; gap: 2rem;">
+                <a href="#" style="color: #6B7280; text-decoration: none;">Privacy Policy</a>
+                <a href="#" style="color: #6B7280; text-decoration: none;">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

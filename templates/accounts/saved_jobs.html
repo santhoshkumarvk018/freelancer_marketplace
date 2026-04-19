@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Saved Jobs - FreelanceHub{% endblock %}
+
+{% block content %}
+<div style="background: #F8FAFC; min-height: 100vh; padding: 4rem 10%;">
+    <div style="margin-bottom: 3rem;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--secondary-color);">Saved Jobs</h1>
+        <p style="color: var(--text-secondary);">Jobs you've bookmarked for later.</p>
+    </div>
+
+    <div class="job-list">
+        {% for job in jobs %}
+            <div class="job-card" style="position: relative;">
+                <!-- Remove Button -->
+                <a href="{% url 'accounts:toggle_save_job' job.id %}" style="position: absolute; top: 2rem; right: 2rem; font-size: 1.2rem; color: var(--primary-color);">
+                    <i class="fas fa-bookmark"></i>
+                </a>
+
+                <div class="job-card-header">
+                    <div>
+                        <span class="job-type-tag" style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %};">
+                            {{ job.status }}
+                        </span>
+                        <h3 class="job-card-title">{{ job.title }}</h3>
+                    </div>
+                    <div style="text-align: right; margin-right: 3rem;">
+                        <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary-color);">₹{{ job.budget }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">{{ job.job_type }}</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                    {{ job.description }}
+                </p>
+
+                <div class="job-card-footer">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="width: 35px; height: 35px; background: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--secondary-color);">
+                            {{ job.client.username|slice:":1"|upper }}
+                        </div>
+                        <span style="font-weight: 600;">{{ job.client.username }}</span>
+                    </div>
+                    <a href="{% url 'jobs:job_detail' job.id %}" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        {% empty %}
+            <div style="text-align: center; padding: 6rem; background: white; border-radius: 24px; border: 1px dashed var(--border-color);">
+                <i class="far fa-bookmark" style="font-size: 4rem; color: #E5E7EB; margin-bottom: 1.5rem; display: block;"></i>
+                <h3 style="color: var(--text-secondary); margin-bottom: 1rem;">You haven't saved any jobs yet.</h3>
+                <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary">Browse Available Jobs</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

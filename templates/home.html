@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FreelanceHub - Hire Top Freelancers{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Hire Top Freelancers<br>for Your Business</h1>
+        <p>Find skilled professionals for any job you need, quickly and easily.</p>
+        
+        <div class="search-box">
+            <input type="text" placeholder="What service are you looking for?">
+            <button type="button">Get Started</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 4rem;">
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border: 1px solid var(--border-color);">
+                <i class="fas fa-briefcase" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 0.8rem; display: block;"></i>
+                <span style="font-weight: 600; font-size: 0.9rem;">Post a Job</span>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border: 1px solid var(--border-color);">
+                <i class="fas fa-users" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 0.8rem; display: block;"></i>
+                <span style="font-weight: 600; font-size: 0.9rem;">Find Talent</span>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border: 1px solid var(--border-color);">
+                <i class="fas fa-handshake" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 0.8rem; display: block;"></i>
+                <span style="font-weight: 600; font-size: 0.9rem;">Work Together</span>
+            </div>
+            <div style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border: 1px solid var(--border-color);">
+                <i class="fas fa-chart-line" style="color: var(--primary-color); font-size: 1.5rem; margin-bottom: 0.8rem; display: block;"></i>
+                <span style="font-weight: 600; font-size: 0.9rem;">Get Results</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{{ MEDIA_URL }}hero_professional_freelancer_1776622318122.png" alt="Professional Freelancer">
+    </div>
+</section>
+
+<!-- Popular Services Section -->
+<section style="background: var(--bg-alt);">
+    <div class="section-title">
+        <h2>Popular Services</h2>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <img src="{{ MEDIA_URL }}web_dev_neon_category_1776622293017.png" alt="Web Development">
+            <div class="service-card-content">
+                <h3>Web Development</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Customize your website with expert developers.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="{{ MEDIA_URL }}graphic_design_category_1776622341484.png" alt="Graphic Design">
+            <div class="service-card-content">
+                <h3>Graphic Design</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Logo, branding, and creative designs.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <img src="{{ MEDIA_URL }}digital_marketing_category_1776622361997.png" alt="Digital Marketing">
+            <div class="service-card-content">
+                <h3>Digital Marketing</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Grow your business with online marketing.</p>
+            </div>
+        </div>
+        <div class="service-card">
+            <div style="height: 220px; background: #eee; display: flex; align-items: center; justify-content: center;">
+                <i class="fas fa-search" style="font-size: 3rem; color: #ccc;"></i>
+            </div>
+            <div class="service-card-content">
+                <h3>SEO Optimization</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Rank higher on search engines.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Freelancers Section -->
+<section>
+    <div class="section-title">
+        <h2>Featured Freelancers</h2>
+    </div>
+    <div class="freelancer-grid">
+        <div class="freelancer-card">
+            <img src="https://i.pravatar.cc/150?u=sara" alt="Sara W." class="freelancer-avatar">
+            <h4 style="margin-bottom: 0.5rem;">Sara W.</h4>
+            <p style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Web Developer</p>
+            <div style="color: #ffcc00; font-size: 0.8rem;">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span style="color: var(--text-secondary); margin-left: 0.5rem;">(48 reviews)</span>
+            </div>
+        </div>
+        <div class="freelancer-card">
+            <img src="https://i.pravatar.cc/150?u=james" alt="James T." class="freelancer-avatar">
+            <h4 style="margin-bottom: 0.5rem;">James T.</h4>
+            <p style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Graphic Designer</p>
+            <div style="color: #ffcc00; font-size: 0.8rem;">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                <span style="color: var(--text-secondary); margin-left: 0.5rem;">(32 reviews)</span>
+            </div>
+        </div>
+        <div class="freelancer-card">
+            <img src="https://i.pravatar.cc/150?u=emily" alt="Emily R." class="freelancer-avatar">
+            <h4 style="margin-bottom: 0.5rem;">Emily R.</h4>
+            <p style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Digital Marketer</p>
+            <div style="color: #ffcc00; font-size: 0.8rem;">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span style="color: var(--text-secondary); margin-left: 0.5rem;">(56 reviews)</span>
+            </div>
+        </div>
+        <div class="freelancer-card">
+            <img src="https://i.pravatar.cc/150?u=michael" alt="Michael S." class="freelancer-avatar">
+            <h4 style="margin-bottom: 0.5rem;">Michael S.</h4>
+            <p style="color: var(--primary-color); font-weight: 600; font-size: 0.9rem; margin-bottom: 1rem;">Content Writer</p>
+            <div style="color: #ffcc00; font-size: 0.8rem;">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span style="color: var(--text-secondary); margin-left: 0.5rem;">(29 reviews)</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Join Banner -->
+<div class="join-banner">
+    <div style="position: relative; z-index: 2;">
+        <h2>Get Started with Top<br>Freelancers Today!</h2>
+        <p style="margin-bottom: 2rem; opacity: 0.9; font-size: 1.1rem;">Join thousands of businesses growing with FreelanceHub.</p>
+        <a href="{% url 'accounts:register' %}" class="btn-primary" style="background: white; color: var(--secondary-color); text-decoration: none; padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700;">Join Now</a>
+    </div>
+    <img src="{{ MEDIA_URL }}banner_people_group_1776622382577.png" alt="Group of Freelancers" style="max-width: 450px; position: relative; z-index: 2;">
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Browse Jobs - FreelanceHub{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero" style="min-height: 40vh; background: #F8FAFC; padding: 4rem 10%;">
+    <div class="hero-content">
+        <small style="color: var(--primary-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Explore Opportunities</small>
+        <h1 style="font-size: 3rem; margin-top: 1rem;">Browse Jobs</h1>
+        <p>Find exciting projects that match your skills and grow your career.</p>
+        
+        <form action="." method="get" class="search-box" style="margin-top: 2rem; max-width: 800px;">
+            <i class="fas fa-search" style="margin-left: 1rem; color: #9CA3AF;"></i>
+            <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Search jobs, skills, or keywords...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    <div class="hero-image">
+        <img src="{{ MEDIA_URL }}browse_jobs_hero_1776622547957.png" alt="Search Jobs" style="max-width: 400px;">
+    </div>
+</section>
+
+<div class="browse-container">
+    <!-- Filters Sidebar -->
+    <aside class="filters-card">
+        <form action="." method="get">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="margin: 0; font-size: 1.2rem;"><i class="fas fa-filter" style="margin-right: 0.5rem;"></i> Filters</h3>
+                <a href="{% url 'jobs:browse_jobs' %}" style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none; font-weight: 600;">Clear All</a>
+            </div>
+
+            <!-- Preserve Search Query -->
+            <input type="hidden" name="q" value="{{ query|default:'' }}">
+
+            <div class="filter-group">
+                <h4>Budget Range</h4>
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <input type="number" name="min_budget" value="{{ min_budget|default:'' }}" placeholder="Min" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                    <span>-</span>
+                    <input type="number" name="max_budget" value="{{ max_budget|default:'' }}" placeholder="Max" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Job Type</h4>
+                <div class="filter-label"><input type="radio" name="job_type" value="Fixed" {% if selected_job_type == 'Fixed' %}checked{% endif %}> Fixed Price</div>
+                <div class="filter-label"><input type="radio" name="job_type" value="Hourly" {% if selected_job_type == 'Hourly' %}checked{% endif %}> Hourly</div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Experience Level</h4>
+                <div class="filter-label"><input type="radio" name="experience" value="Entry" {% if selected_experience == 'Entry' %}checked{% endif %}> Entry Level</div>
+                <div class="filter-label"><input type="radio" name="experience" value="Intermediate" {% if selected_experience == 'Intermediate' %}checked{% endif %}> Intermediate</div>
+                <div class="filter-label"><input type="radio" name="experience" value="Expert" {% if selected_experience == 'Expert' %}checked{% endif %}> Expert</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 12px; border: none; font-weight: 700;">Apply Filters</button>
+        </form>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <span style="color: var(--text-secondary); font-weight: 500;">Showing {{ jobs.count }} jobs</span>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span style="font-size: 0.9rem; color: var(--text-secondary);">Sort by:</span>
+                <select style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; outline: none;">
+                    <option>Newest First</option>
+                    <option>Budget: High to Low</option>
+                    <option>Budget: Low to High</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="job-list">
+            {% for job in jobs %}
+                <div class="job-card" style="position: relative;">
+                    <!-- Save Button -->
+                    <a href="{% url 'accounts:toggle_save_job' job.id %}" style="position: absolute; top: 2rem; right: 2rem; font-size: 1.2rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}#D1D5DB{% endif %}; transition: var(--transition);">
+                        <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                    </a>
+
+                    <div class="job-card-header">
+                        <div>
+                            <span class="job-type-tag" style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %};">
+                                {{ job.status }}
+                            </span>
+                            <h3 class="job-card-title">{{ job.title }}</h3>
+                        </div>
+                        <div style="text-align: right; margin-right: 3rem;">
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--secondary-color);">₹{{ job.budget }}</div>
+                            <div style="font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">{{ job.job_type }}</div>
+                        </div>
+                    </div>
+                    
+                    {% if job.end_date %}
+                        <div style="font-size: 0.85rem; color: #ef4444; font-weight: 600; margin-bottom: 1rem;">
+                            <i class="far fa-clock"></i> {{ job.remaining_days }} days left
+                        </div>
+                    {% endif %}
+
+                    <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ job.description }}
+                    </p>
+
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                        {% if job.skills_required %}
+                            {% for skill in job.skills_required.split %}
+                                <span style="background: #F3F4F6; color: var(--text-primary); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">{{ skill|cut:"," }}</span>
+                            {% endfor %}
+                        {% else %}
+                             <span style="background: #F3F4F6; color: var(--text-primary); padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">General</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="job-card-footer">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 35px; height: 35px; background: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--secondary-color); font-size: 0.8rem;">
+                                {{ job.client.username|slice:":1"|upper }}
+                            </div>
+                            <span style="font-weight: 600; color: var(--secondary-color);">{{ job.client.username }}</span>
+                            <span style="color: #ffcc00; font-size: 0.85rem;"><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <a href="{% url 'jobs:job_detail' job.id %}" class="btn btn-primary" style="padding: 0.7rem 1.8rem;">View Details</a>
+                    </div>
+                </div>
+            {% empty %}
+                <div style="text-align: center; padding: 5rem; background: white; border-radius: 16px; border: 1px dashed var(--border-color);">
+                    <i class="fas fa-search" style="font-size: 3rem; color: #E5E7EB; margin-bottom: 1.5rem;"></i>
+                    <h3 style="color: var(--text-secondary);">No jobs found matching your criteria.</h3>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

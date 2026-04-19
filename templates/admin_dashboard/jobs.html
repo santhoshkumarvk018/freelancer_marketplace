@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Jobs - Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h3>Admin Menu</h3>
+        <ul>
+            <li><a href="{% url 'admin_dashboard:dashboard' %}">Overview</a></li>
+            <li><a href="{% url 'admin_dashboard:manage_users' %}">Manage Users</a></li>
+            <li><a href="{% url 'admin_dashboard:manage_jobs' %}" class="active">Manage Jobs</a></li>
+        </ul>
+    </aside>
+    
+    <div class="dashboard-main">
+        <h2>Job Management</h2>
+        <div class="glass-card">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                        <th style="padding: 1rem;">Title</th>
+                        <th style="padding: 1rem;">Client</th>
+                        <th style="padding: 1rem;">Budget</th>
+                        <th style="padding: 1rem;">Status</th>
+                        <th style="padding: 1rem;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for job in jobs %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                            <td style="padding: 1rem;">{{ job.title }}</td>
+                            <td style="padding: 1rem;">{{ job.client.username }}</td>
+                            <td style="padding: 1rem;">₹{{ job.budget }}</td>
+                            <td style="padding: 1rem;">{{ job.status }}</td>
+                            <td style="padding: 1rem;">
+                                <form action="{% url 'admin_dashboard:delete_job' job.id %}" method="post" onsubmit="return confirm('Delete this job?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline" style="padding: 0.3rem 0.8rem; font-size: 0.8rem; border-color: #ff4d4d; color: #ff4d4d;">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

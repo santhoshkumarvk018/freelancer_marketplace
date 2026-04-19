@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h3>Menu</h3>
+        <ul>
+            <li><a href="{% url 'accounts:dashboard' %}">Overview</a></li>
+            <li><a href="{% url 'accounts:profile_edit' %}" class="active">Edit Profile</a></li>
+            <li><a href="{% url 'jobs:my_jobs' %}">My Projects</a></li>
+        </ul>
+    </aside>
+    
+    <div class="dashboard-main">
+        <h2 style="margin-bottom: 2rem;">Edit Your Profile</h2>
+        <div class="glass-card" style="max-width: 600px;">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="form-group">
+                        <label>{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            <div style="color: #ff4d4d; font-size: 0.8rem;">{{ field.errors }}</div>
+                        {% endif %}
+                        {% if field.help_text %}
+                            <small style="color: #aaa; font-size: 0.75rem;">{{ field.help_text }}</small>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    input[type="file"] {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 0.5rem;
+        border-radius: 10px;
+        width: 100%;
+        color: white;
+    }
+</style>
+{% endblock %}

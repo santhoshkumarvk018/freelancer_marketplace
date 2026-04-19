@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Freelancer Dashboard - FreelanceHub{% endblock %}
+
+{% block content %}
+<div style="background: #F8FAFC; min-height: 100vh; padding: 3rem 10%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <div>
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color);">Welcome back, {{ user.username }}!</h1>
+            <p style="color: var(--text-secondary);">Your current stats and active proposals.</p>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <a href="{% url 'accounts:saved_jobs' %}" class="btn btn-outline" style="padding: 0.8rem 1.5rem; border-radius: 12px;">
+                <i class="fas fa-bookmark" style="margin-right: 0.5rem;"></i> Saved Jobs ({{ saved_jobs_count }})
+            </a>
+            <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 12px; border: none; font-weight: 700;">Find More Work</a>
+        </div>
+    </div>
+
+    <!-- Analytics Stats -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 4rem;">
+        <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">Proposals Sent</div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--secondary-color);">{{ stats.total_bids }}</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Total bids submitted</div>
+        </div>
+        <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">Jobs Won</div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: #059669;">{{ stats.jobs_won }}</div>
+            <div style="font-size: 0.85rem; color: #059669; margin-top: 0.5rem;"><i class="fas fa-check-circle"></i> Success rate: 65%</div>
+        </div>
+        <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">Total Earnings</div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-color);">₹{{ stats.total_earnings }}</div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">From completed jobs</div>
+        </div>
+        <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <div style="color: var(--text-secondary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">Profile Rating</div>
+            <div style="font-size: 2.5rem; font-weight: 800; color: #F59E0B;">{{ user.profile.rating }}</div>
+            <div style="font-size: 0.85rem; color: #F59E0B; margin-top: 0.5rem;"><i class="fas fa-star"></i> Top Rated Plus</div>
+        </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+        <!-- Recent Proposals -->
+        <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.5rem; font-weight: 700;">Recent Proposals</h3>
+                <a href="{% url 'bids:my_bids' %}" style="color: var(--primary-color); text-decoration: none; font-weight: 600; font-size: 0.9rem;">View All Proposals</a>
+            </div>
+
+            {% if bids %}
+                <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+                    {% for bid in bids %}
+                        <div style="background: white; padding: 1.5rem 2rem; border-radius: 16px; border: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                                    <h4 style="margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--secondary-color);">{{ bid.job.title }}</h4>
+                                    <span style="background: {% if bid.status == 'Accepted' %}#ECFDF5{% elif bid.status == 'Pending' %}#FFFBEB{% else %}#FEF2F2{% endif %}; color: {% if bid.status == 'Accepted' %}#059669{% elif bid.status == 'Pending' %}#D97706{% else %}#EF4444{% endif %}; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">{{ bid.status }}</span>
+                                </div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                                    <i class="fas fa-coins" style="margin-right: 0.4rem;"></i> Bid Amount: ₹{{ bid.amount }} | <i class="far fa-clock" style="margin-right: 0.4rem; margin-left: 0.8rem;"></i> Submitted {{ bid.created_at|timesince }} ago
+                                </div>
+                            </div>
+                            <a href="{% url 'jobs:job_detail' bid.job.id %}" class="btn btn-outline" style="padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.9rem;">View Job</a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 4rem; background: white; border-radius: 20px; border: 1px dashed var(--border-color);">
+                    <p style="color: var(--text-secondary); font-size: 1.1rem; margin-bottom: 1.5rem;">You haven't submitted any proposals yet.</p>
+                    <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary">Browse Jobs & Bid</a>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Portfolio Preview / Sidebar -->
+        <aside>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h3 style="font-size: 1.5rem; font-weight: 700; margin: 0;">Portfolio</h3>
+                <a href="{% url 'accounts:profile_edit' %}" style="color: var(--primary-color); font-size: 0.9rem; text-decoration: none; font-weight: 600;">Edit</a>
+            </div>
+            
+            <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color);">
+                {% if user.profile.portfolio_items.all %}
+                    <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+                        {% for item in user.profile.portfolio_items.all|slice:":3" %}
+                            <div style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color);">
+                                {% if item.image %}
+                                    <img src="{{ item.image.url }}" alt="{{ item.title }}" style="width: 100%; height: 120px; object-fit: cover;">
+                                {% else %}
+                                    <div style="width: 100%; height: 120px; background: #f3f4f6; display: flex; align-items: center; justify-content: center; color: #ccc;">
+                                        <i class="fas fa-image fa-2x"></i>
+                                    </div>
+                                {% endif %}
+                                <div style="padding: 0.8rem;">
+                                    <div style="font-weight: 700; font-size: 0.9rem;">{{ item.title }}</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center; margin: 0;">No portfolio items yet. Add some to impress clients!</p>
+                {% endif %}
+            </div>
+
+            <!-- Proposal Templates -->
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin: 3rem 0 1.5rem;">Templates</h3>
+            <div style="background: white; padding: 1.5rem; border-radius: 20px; border: 1px solid var(--border-color);">
+                <div style="background: #F8FAFC; padding: 1rem; border-radius: 12px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+                    {% if user.profile.proposal_template %}
+                        {{ user.profile.proposal_template|truncatechars:100 }}
+                    {% else %}
+                        No template saved yet. Create one in your profile settings.
+                    {% endif %}
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

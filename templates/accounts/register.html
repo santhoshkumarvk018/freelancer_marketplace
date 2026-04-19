@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - FreelanceHub{% endblock %}
+
+{% block content %}
+<div style="max-width: 450px; margin: 4rem auto; padding: 0 1rem;">
+    <div style="background: white; padding: 3rem; border-radius: 24px; box-shadow: var(--shadow); border: 1px solid var(--border-color);">
+        <h2 style="text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--secondary-color);">Create your Account</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2.5rem;">Join the world's best freelance marketplace.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.95rem; color: var(--text-primary);">{{ field.label }}</label>
+                    <div class="input-wrapper">
+                        {{ field }}
+                    </div>
+                    {% if field.errors %}
+                        <div style="color: #ef4444; font-size: 0.8rem; margin-top: 0.4rem;">{{ field.errors }}</div>
+                    {% endif %}
+                    {% if field.help_text %}
+                        <div style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.4rem;">{{ field.help_text|safe }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 700; font-size: 1.1rem; margin-top: 1rem; border: none; cursor: pointer;">Register</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">Already have an account? <a href="{% url 'accounts:login' %}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<style>
+    input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: #F9FAFB;
+        color: var(--text-primary);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.2s;
+    }
+    input:focus {
+        border-color: var(--primary-color);
+        background: white;
+        box-shadow: 0 0 0 3px rgba(0, 168, 143, 0.1);
+    }
+    .input-wrapper ul {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        gap: 2rem;
+        margin-top: 0.5rem;
+    }
+    .input-wrapper li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    input[type="radio"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--primary-color);
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ job.title }} - FreelanceHub{% endblock %}
+
+{% block content %}
+<div style="background: #F8FAFC; padding: 4rem 10%; min-height: 100vh;">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+        <!-- Left Side: Job Details -->
+        <main>
+            <div style="background: white; padding: 3rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 2rem; position: relative;">
+                <!-- Action Buttons (Save/Report) -->
+                <div style="position: absolute; top: 2rem; right: 2rem; display: flex; gap: 1rem;">
+                    <a href="{% url 'accounts:toggle_save_job' job.id %}" style="font-size: 1.4rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}#D1D5DB{% endif %};">
+                        <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                    </a>
+                    <a href="#" id="report-trigger" style="font-size: 1.4rem; color: #D1D5DB;">
+                        <i class="far fa-flag"></i>
+                    </a>
+                </div>
+
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                    <span style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %}; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">{{ job.status }}</span>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">Posted {{ job.created_at|timesince }} ago</span>
+                </div>
+
+                <h1 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 2rem; color: var(--secondary-color); line-height: 1.2;">
+                    {{ job.title }}
+                </h1>
+
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <small style="color: var(--text-secondary); display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;">Budget</small>
+                        <span style="font-size: 1.5rem; font-weight: 800; color: var(--secondary-color);">₹{{ job.budget }}</span>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-secondary); display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;">Experience</small>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary);">{{ job.experience_level }}</span>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-secondary); display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;">Project Type</small>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary);">{{ job.job_type }}</span>
+                    </div>
+                    <div>
+                        <small style="color: var(--text-secondary); display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;">Deadline</small>
+                        <span style="font-size: 1.2rem; font-weight: 600; color: {% if job.remaining_days and job.remaining_days < 3 %}#EF4444{% else %}var(--text-primary){% endif %};">
+                            {% if job.end_date %}{{ job.remaining_days }} days left{% else %}No deadline{% endif %}
+                        </span>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.4rem; margin-bottom: 1.5rem;">Job Description</h3>
+                <div style="color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem; white-space: pre-wrap; margin-bottom: 3rem;">
+                    {{ job.description }}
+                </div>
+
+                <h4 style="margin-bottom: 1.2rem;">Skills Required</h4>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    {% if job.skills_required %}
+                        {% for skill in job.skills_required.split %}
+                            <span style="background: #F3F4F6; color: var(--text-primary); padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600;">{{ skill|cut:"," }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span style="color: var(--text-secondary);">No specific skills listed.</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Proposals Section -->
+            {% if user.is_client and user == job.client %}
+                <h3 style="margin: 3rem 0 1.5rem; font-size: 1.6rem;">Active Proposals ({{ bids.count }})</h3>
+                {% for bid in bids %}
+                    <div style="background: white; padding: 2rem; border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="width: 45px; height: 45px; background: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">{{ bid.freelancer.username|slice:":1"|upper }}</div>
+                                <div>
+                                    <h4 style="margin: 0; font-size: 1.1rem;">{{ bid.freelancer.username }}</h4>
+                                    <span style="color: #ffcc00; font-size: 0.8rem;"><i class="fas fa-star"></i> {{ bid.freelancer.profile.rating }}</span>
+                                </div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 1rem;">{{ bid.proposal|truncatewords:40 }}</p>
+                            <span style="font-weight: 700; color: var(--primary-color);">Bid: ₹{{ bid.amount }}</span>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            {% if job.status == 'Open' %}
+                                <form action="{% url 'bids:accept_bid' bid.id %}" method="post">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem; border-radius: 8px; border: none;">Hire Now</button>
+                                </form>
+                            {% endif %}
+                            <a href="{% url 'chat:messages_list' job.id %}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; border-radius: 8px;">Message</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <p style="text-align: center; color: var(--text-secondary); padding: 4rem; background: white; border-radius: 16px;">No proposals yet.</p>
+                {% endfor %}
+            {% endif %}
+        </main>
+
+        <!-- Right Side: Sidebar -->
+        <aside>
+            {% if user.is_authenticated %}
+                {% if user.is_freelancer %}
+                    <div style="background: white; padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow); position: sticky; top: 120px;">
+                        {% if user_bid %}
+                            <div style="text-align: center;">
+                                <i class="fas fa-check-circle" style="font-size: 3.5rem; color: var(--primary-color); margin-bottom: 1.5rem;"></i>
+                                <h3 style="margin-bottom: 1rem;">Proposal Submitted</h3>
+                                <p style="color: var(--text-secondary); margin-bottom: 2rem;">The client will review your proposal and contact you if they're interested.</p>
+                                <div style="background: var(--bg-alt); padding: 1.5rem; border-radius: 12px; text-align: left;">
+                                    <small style="text-transform: uppercase; color: var(--text-secondary); font-weight: 700; font-size: 0.7rem;">Your Bid</small>
+                                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--secondary-color);">₹{{ user_bid.amount }}</div>
+                                </div>
+                            </div>
+                        {% else %}
+                            <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Apply for this project</h3>
+                            <form action="{% url 'bids:submit_bid' job.id %}" method="post">
+                                {% csrf_token %}
+                                <div style="margin-bottom: 1.5rem;">
+                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-secondary);">Your Bid (₹)</label>
+                                    <input type="number" name="amount" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; background: #F9FAFB;" placeholder="5000">
+                                </div>
+                                <div style="margin-bottom: 1.5rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <label style="font-weight: 600; color: var(--text-secondary);">Cover Letter</label>
+                                        {% if user.profile.proposal_template %}
+                                            <button type="button" onclick="document.getElementById('proposal-text').value = `{{ user.profile.proposal_template|escapejs }}`" style="background: none; border: none; color: var(--primary-color); font-size: 0.75rem; font-weight: 700; cursor: pointer;">Use Template</button>
+                                        {% endif %}
+                                    </div>
+                                    <textarea id="proposal-text" name="proposal" required rows="6" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; background: #F9FAFB;" placeholder="Explain why you're a good fit..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 12px; border: none; font-weight: 700; font-size: 1.1rem;">Submit Proposal</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <div style="background: white; padding: 2rem; border-radius: 20px; border: 1px solid var(--border-color); margin-top: 2rem;">
+                <h4 style="margin-top: 0; margin-bottom: 1.5rem;">About the Client</h4>
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="width: 40px; height: 40px; background: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800;">
+                        {{ job.client.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <div style="font-weight: 700;">{{ job.client.username }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">India</div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.9rem; color: var(--text-secondary);">
+                    <span><i class="fas fa-check-circle" style="color: var(--primary-color);"></i> Payment Method Verified</span>
+                    <span><i class="fas fa-star" style="color: #ffcc00;"></i> 4.9 (24 reviews)</span>
+                    <span><i class="fas fa-calendar-alt"></i> Member since 2023</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Monitor Messages - Admin{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h3>Admin Menu</h3>
+        <ul>
+            <li><a href="{% url 'admin_dashboard:dashboard' %}">Overview</a></li>
+            <li><a href="{% url 'admin_dashboard:manage_users' %}">Manage Users</a></li>
+            <li><a href="{% url 'admin_dashboard:manage_jobs' %}">Manage Jobs</a></li>
+            <li><a href="{% url 'admin_dashboard:monitor_messages' %}" class="active">Monitor Messages</a></li>
+            <li><a href="{% url 'admin_dashboard:monitor_payments' %}">Monitor Payments</a></li>
+        </ul>
+    </aside>
+    
+    <div class="dashboard-main">
+        <h2>Message Monitoring</h2>
+        <div class="glass-card">
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                        <th style="padding: 1rem;">From</th>
+                        <th style="padding: 1rem;">To</th>
+                        <th style="padding: 1rem;">Job</th>
+                        <th style="padding: 1rem;">Content</th>
+                        <th style="padding: 1rem;">Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for msg in chat_messages %}
+                        <tr style="border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem;">
+                            <td style="padding: 1rem;">{{ msg.sender.username }}</td>
+                            <td style="padding: 1rem;">{{ msg.receiver.username }}</td>
+                            <td style="padding: 1rem;">{{ msg.job.title|truncatechars:20 }}</td>
+                            <td style="padding: 1rem;">{{ msg.content|truncatechars:50 }}</td>
+                            <td style="padding: 1rem;">{{ msg.timestamp|date:"M d, H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
