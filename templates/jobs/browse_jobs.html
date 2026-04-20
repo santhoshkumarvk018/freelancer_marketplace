@@ -18,7 +18,7 @@
         </form>
     </div>
     <div class="hero-image">
-        <img src="{{ MEDIA_URL }}browse_jobs_hero_1776622547957.png" alt="Search Jobs" style="max-width: 400px;">
+        <img src="{{ MEDIA_URL }}browse_hero.png" alt="Search Jobs" style="max-width: 400px;">
     </div>
 </section>
 
@@ -78,9 +78,16 @@
             {% for job in jobs %}
                 <div class="job-card" style="position: relative;">
                     <!-- Save Button -->
-                    <a href="{% url 'accounts:toggle_save_job' job.id %}" style="position: absolute; top: 2rem; right: 2rem; font-size: 1.2rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}#D1D5DB{% endif %}; transition: var(--transition);">
-                        <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
-                    </a>
+                    {% if user.is_authenticated %}
+                    <div style="position: absolute; top: 1.5rem; right: 1.5rem; text-align: center;">
+                        <a href="{% url 'accounts:toggle_save_job' job.id %}" class="save-job-btn {% if job in user.saved_jobs.all %}active{% endif %}" title="{% if job in user.saved_jobs.all %}Remove from saved{% else %}Save for later{% endif %}">
+                            <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
+                        </a>
+                        <span style="display: block; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; margin-top: 0.4rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}var(--text-secondary){% endif %}; letter-spacing: 0.5px;">
+                            {% if job in user.saved_jobs.all %}Saved{% else %}Save{% endif %}
+                        </span>
+                    </div>
+                    {% endif %}
 
                     <div class="job-card-header">
                         <div>

@@ -11,11 +11,15 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
+    {% if request.resolver_match.url_name == 'home' %}
     <nav>
         <a href="{% url 'home' %}" class="logo" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
             <img src="{% static 'images/logo.png' %}" alt="" style="height: 40px; width: auto;">
             <span style="font-weight: 800; font-size: 1.5rem; color: var(--secondary-color); letter-spacing: -0.5px;">FreelanceHub</span>
         </a>
+        <div id="mobile-menu-toggle" style="display: none; font-size: 1.5rem; cursor: pointer; color: var(--secondary-color);">
+            <i class="fas fa-bars"></i>
+        </div>
         <ul class="nav-links">
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'jobs:browse_jobs' %}">Browse Jobs</a></li>
@@ -52,21 +56,6 @@
                     </div>
                 </div>
 
-                <script>
-                    const trigger = document.getElementById('notif-trigger');
-                    const dropdown = document.getElementById('notif-dropdown');
-                    if(trigger && dropdown) {
-                        trigger.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            dropdown.style.display = dropdown.style.display === 'none' ? 'block' : 'none';
-                        });
-                        document.addEventListener('click', () => {
-                            dropdown.style.display = 'none';
-                        });
-                        dropdown.addEventListener('click', (e) => e.stopPropagation());
-                    }
-                </script>
-
                 <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline">Dashboard</a>
                 <form action="{% url 'accounts:logout' %}" method="post" style="display: inline;">
                     {% csrf_token %}
@@ -78,6 +67,7 @@
             {% endif %}
         </div>
     </nav>
+    {% endif %}
 
     <main>
         {% if messages %}
@@ -142,6 +132,26 @@
         </div>
     </footer>
 
+    <script>
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        const navActions = document.querySelector('.nav-actions');
+
+        if(mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.contains('active');
+                if(isOpen) {
+                    navLinks.classList.remove('active');
+                    navActions.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                } else {
+                    navLinks.classList.add('active');
+                    navActions.classList.add('active');
+                    mobileToggle.innerHTML = '<i class="fas fa-times"></i>';
+                }
+            });
+        }
+    </script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

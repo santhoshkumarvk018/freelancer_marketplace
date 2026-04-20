@@ -9,4 +9,6 @@ urlpatterns = [
     path('logout/', views.logout_view, name='logout'),
     path('dashboard/', views.dashboard_view, name='dashboard'),
     path('profile/edit/', profile_views.profile_edit_view, name='profile_edit'),
+    path('saved-jobs/', views.saved_jobs_view, name='saved_jobs'),
+    path('jobs/<int:job_id>/save/', views.toggle_save_job, name='toggle_save_job'),
 ]

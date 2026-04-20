@@ -4,28 +4,30 @@
 {% block title %}Browse Categories - FreelanceHub{% endblock %}
 
 {% block content %}
-<section class="hero" style="padding: 6rem 10% 4rem; text-align: center; background: linear-gradient(135deg, #000 0%, #0a0a0a 100%); border-bottom: 1px solid #1a1a1a;">
-    <h1 style="font-size: 3.5rem; margin-bottom: 1rem; font-weight: 800;">Browse by <span style="color: var(--primary-color);">Category</span></h1>
-    <p style="color: #888; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Find the perfect talent for your project across hundreds of professional skills.</p>
+<section class="hero" style="padding: 6rem 10% 4rem; text-align: center; background: #F8FAFC;">
+    <small style="color: var(--primary-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Discover Talent</small>
+    <h1 style="font-size: 3.5rem; margin-top: 1rem; font-weight: 800; color: var(--secondary-color);">Browse by <span style="color: var(--primary-color);">Category</span></h1>
+    <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Find the perfect talent for your project across hundreds of professional skills.</p>
 </section>
 
-<section style="padding: 5rem 10%; background: #000;">
+<section style="padding: 5rem 10%; background: white;">
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;">
         {% for category in categories %}
-            <div class="glass-card" style="padding: 2.5rem; text-align: center; transition: all 0.3s ease; border: 1px solid #1a1a1a; cursor: pointer;" onmouseover="this.style.borderColor='var(--primary-color)'; this.style.transform='translateY(-10px)'" onmouseout="this.style.borderColor='#1a1a1a'; this.style.transform='translateY(0)'">
-                <div style="width: 70px; height: 70px; background: rgba(255, 0, 85, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+            <div class="glass-card" style="padding: 2.5rem; text-align: center; border-radius: 20px; border: 1px solid var(--border-color); background: white;">
+                <div style="width: 70px; height: 70px; background: #F0FDFA; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
                     <i class="{{ category.icon }}" style="font-size: 1.8rem; color: var(--primary-color);"></i>
                 </div>
-                <h3 style="margin-bottom: 0.5rem; font-size: 1.4rem;">{{ category.name }}</h3>
-                <p style="color: #666; font-size: 0.9rem;">{{ category.count }} Projects Available</p>
+                <h3 style="margin-bottom: 0.5rem; font-size: 1.4rem; color: var(--secondary-color);">{{ category.name }}</h3>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">{{ category.count }} Projects Available</p>
                 <a href="{% url 'jobs:browse_jobs' %}?q={{ category.name }}" style="margin-top: 1.5rem; display: inline-block; color: var(--primary-color); text-decoration: none; font-weight: 600;">Browse Jobs &rarr;</a>
             </div>
         {% endfor %}
     </div>
 </section>
 
-<section style="padding: 5rem 10%; background: #050505; border-top: 1px solid #1a1a1a; text-align: center;">
+<section style="padding: 8rem 10%; background: var(--secondary-color); text-align: center; color: white;">
     <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Didn't find what you were looking for?</h2>
-    <a href="{% url 'jobs:post_job' %}" class="btn btn-primary" style="padding: 1.2rem 3rem; font-size: 1.1rem; border-radius: 8px;">Post a Project Anyway</a>
+    <p style="margin-bottom: 3rem; opacity: 0.8; font-size: 1.1rem;">Post your custom project and let the experts come to you.</p>
+    <a href="{% url 'jobs:post_job' %}" class="btn btn-primary" style="padding: 1.2rem 3.5rem; font-size: 1.1rem; border-radius: 50px;">Post a Project Now</a>
 </section>
 {% endblock %}

@@ -5,28 +5,66 @@
 {% block content %}
 <div class="dashboard-container">
     <aside class="sidebar">
-        <h3>Menu</h3>
+        <h3>Dashboard Menu</h3>
         <ul>
-            <li><a href="{% url 'accounts:dashboard' %}">Overview</a></li>
-            <li><a href="{% url 'jobs:browse_jobs' %}">Browse Jobs</a></li>
-            <li><a href="{% url 'bids:my_bids' %}" class="active">My Bids</a></li>
+            <li><a href="{% url 'accounts:dashboard' %}"><i class="fas fa-th-large"></i> Overview</a></li>
+            <li><a href="{% url 'accounts:profile_edit' %}"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+            <li><a href="{% url 'bids:my_bids' %}" class="active"><i class="fas fa-file-invoice-dollar"></i> My Proposals</a></li>
+            <li><a href="{% url 'accounts:saved_jobs' %}"><i class="fas fa-bookmark"></i> Saved Jobs</a></li>
         </ul>
     </aside>
     
     <div class="dashboard-main">
-        <h2>My Submitted Bids</h2>
-        <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Back Button -->
+        <div style="margin-bottom: 2rem;">
+            <a href="{% url 'accounts:dashboard' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">My Proposals</h1>
+            <p style="color: var(--text-secondary);">Track and manage your submitted job bids.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             {% for bid in bids %}
-                <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center;">
-                    <div>
-                        <h4 style="margin: 0;">{{ bid.job.title }}</h4>
-                        <span style="font-size: 0.8rem; color: #aaa;">Bid Amount: ₹{{ bid.amount }} | Status: {{ bid.status }}</span>
-                        <p style="font-size: 0.9rem; margin-top: 0.5rem;">{{ bid.proposal|truncatewords:15 }}</p>
+                <div class="glass-card">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
+                        <div>
+                            <span style="background: {% if bid.status == 'Pending' %}#FFFBEB{% elif bid.status == 'Accepted' %}#ECFDF5{% else %}#FEF2F2{% endif %}; color: {% if bid.status == 'Pending' %}#D97706{% elif bid.status == 'Accepted' %}#059669{% else %}#EF4444{% endif %}; padding: 0.3rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                                {{ bid.status }}
+                            </span>
+                            <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--secondary-color); margin: 1rem 0 0.5rem;">{{ bid.job.title }}</h3>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary-color);">₹{{ bid.amount }}</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; margin-top: 0.2rem;">Your Bid</div>
+                        </div>
                     </div>
-                    <a href="{% url 'jobs:job_detail' bid.job.id %}" class="btn btn-outline">View Job</a>
+
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem;">
+                        <span style="font-weight: 700; color: var(--secondary-color); display: block; margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase;">Proposal Snippet:</span>
+                        {{ bid.proposal|truncatewords:25 }}
+                    </p>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.2rem; border-top: 1px solid var(--border-color);">
+                        <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                            <i class="far fa-clock" style="margin-right: 0.4rem;"></i> Submitted {{ bid.created_at|timesince }} ago
+                        </div>
+                        <a href="{% url 'jobs:job_detail' bid.job.id %}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; border-radius: 10px; font-weight: 600;">View Job Details</a>
+                    </div>
                 </div>
             {% empty %}
-                <p>You haven't submitted any bids yet. <a href="{% url 'jobs:browse_jobs' %}">Browse jobs</a></p>
+                <div style="text-align: center; padding: 6rem 2rem; background: white; border-radius: 32px; border: 2px dashed var(--border-color);">
+                    <div style="width: 80px; height: 80px; background: #F8FAFC; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem;">
+                        <i class="fas fa-file-invoice-dollar" style="font-size: 2.5rem; color: #E2E8F0;"></i>
+                    </div>
+                    <h3 style="color: var(--secondary-color); font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem;">No proposals yet</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">You haven't submitted any bids yet. Start exploring jobs to find your next project!</p>
+                    <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary" style="padding: 1rem 2.5rem; border-radius: 12px; font-weight: 700; border: none;">Explore Jobs</a>
+                </div>
             {% endfor %}
         </div>
     </div>

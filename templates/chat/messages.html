@@ -11,11 +11,11 @@
         <header style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <div style="width: 45px; height: 45px; background: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--secondary-color);">
-                    {% if user == job.client %}{{ job.assigned_freelancer.username|slice:":1"|upper }}{% else %}{{ job.client.username|slice:":1"|upper }}{% endif %}
+                    {{ receiver.username|slice:":1"|upper }}
                 </div>
                 <div>
                     <h3 style="margin: 0; font-size: 1.1rem; font-weight: 700;">
-                        {% if user == job.client %}{{ job.assigned_freelancer.username }}{% else %}{{ job.client.username }}{% endif %}
+                        {{ receiver.username }}
                     </h3>
                     <div style="font-size: 0.8rem; color: #10B981; font-weight: 600;">
                         <i class="fas fa-circle" style="font-size: 0.6rem; margin-right: 0.3rem;"></i> Online
@@ -43,7 +43,7 @@
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; font-size: 0.75rem; color: var(--text-secondary); {% if msg.sender == user %}justify-content: flex-end;{% endif %}">
                         <span>{{ msg.timestamp|date:"g:i A" }}</span>
                         {% if msg.sender == user %}
-                            {% if msg.seen %}
+                            {% if msg.is_seen %}
                                 <i class="fas fa-check-double" style="color: #3B82F6;"></i>
                             {% else %}
                                 <i class="fas fa-check"></i>

@@ -8,15 +8,31 @@
     <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
         <!-- Left Side: Job Details -->
         <main>
+            <!-- Back Button -->
+            <div style="margin-bottom: 2rem;">
+                <a href="{% url 'jobs:browse_jobs' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Browse
+                </a>
+            </div>
+
             <div style="background: white; padding: 3rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 2rem; position: relative;">
                 <!-- Action Buttons (Save/Report) -->
-                <div style="position: absolute; top: 2rem; right: 2rem; display: flex; gap: 1rem;">
-                    <a href="{% url 'accounts:toggle_save_job' job.id %}" style="font-size: 1.4rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}#D1D5DB{% endif %};">
-                        <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
-                    </a>
-                    <a href="#" id="report-trigger" style="font-size: 1.4rem; color: #D1D5DB;">
-                        <i class="far fa-flag"></i>
-                    </a>
+                <div style="position: absolute; top: 2rem; right: 2rem; display: flex; gap: 1.5rem;">
+                    <div style="text-align: center;">
+                        <a href="{% url 'accounts:toggle_save_job' job.id %}" class="save-job-btn {% if job in user.saved_jobs.all %}active{% endif %}" title="{% if job in user.saved_jobs.all %}Remove from saved{% else %}Save for later{% endif %}">
+                            <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark" style="font-size: 1.1rem;"></i>
+                        </a>
+                        <span style="display: block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}var(--text-secondary){% endif %}; letter-spacing: 0.5px;">
+                            {% if job in user.saved_jobs.all %}Saved{% else %}Save{% endif %}
+                        </span>
+                    </div>
+                    <div style="text-align: center;">
+                        <a href="#" id="report-trigger" style="width: 45px; height: 45px; background: #F9FAFB; color: #D1D5DB; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); text-decoration: none; transition: var(--transition);">
+                            <i class="far fa-flag" style="font-size: 1.1rem;"></i>
+                        </a>
+                        <span style="display: block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; color: var(--text-secondary); letter-spacing: 0.5px;">Report</span>
+                    </div>
                 </div>
 
                 <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
@@ -89,7 +105,7 @@
                                     <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1.5rem; border-radius: 8px; border: none;">Hire Now</button>
                                 </form>
                             {% endif %}
-                            <a href="{% url 'chat:messages_list' job.id %}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; border-radius: 8px;">Message</a>
+                            <a href="{% url 'chat:messages_list' job.id bid.freelancer.id %}" class="btn btn-outline" style="padding: 0.6rem 1.5rem; border-radius: 8px;">Message</a>
                         </div>
                     </div>
                 {% empty %}
@@ -118,19 +134,23 @@
                             <form action="{% url 'bids:submit_bid' job.id %}" method="post">
                                 {% csrf_token %}
                                 <div style="margin-bottom: 1.5rem;">
-                                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-secondary);">Your Bid (₹)</label>
-                                    <input type="number" name="amount" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; background: #F9FAFB;" placeholder="5000">
+                                    <label style="display: block; margin-bottom: 0.6rem; font-weight: 700; font-size: 0.9rem; color: var(--secondary-color);">Your Bid (₹)</label>
+                                    <div class="form-input-container">
+                                        <input type="number" name="amount" required style="width: 100%; padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid var(--border-color); background: #F9FAFB; outline: none; transition: all 0.3s;" placeholder="5000">
+                                    </div>
                                 </div>
-                                <div style="margin-bottom: 1.5rem;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-                                        <label style="font-weight: 600; color: var(--text-secondary);">Cover Letter</label>
+                                <div style="margin-bottom: 2rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                                        <label style="font-weight: 700; font-size: 0.9rem; color: var(--secondary-color);">Cover Letter</label>
                                         {% if user.profile.proposal_template %}
-                                            <button type="button" onclick="document.getElementById('proposal-text').value = `{{ user.profile.proposal_template|escapejs }}`" style="background: none; border: none; color: var(--primary-color); font-size: 0.75rem; font-weight: 700; cursor: pointer;">Use Template</button>
+                                            <button type="button" onclick="document.getElementById('proposal-text').value = `{{ user.profile.proposal_template|escapejs }}`" style="background: none; border: none; color: var(--primary-color); font-size: 0.75rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px;">Use Template</button>
                                         {% endif %}
                                     </div>
-                                    <textarea id="proposal-text" name="proposal" required rows="6" style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-color); border-radius: 10px; outline: none; background: #F9FAFB;" placeholder="Explain why you're a good fit..."></textarea>
+                                    <div class="form-input-container">
+                                        <textarea id="proposal-text" name="proposal" required rows="8" style="width: 100%; padding: 1rem 1.2rem; border-radius: 12px; border: 1px solid var(--border-color); background: #F9FAFB; outline: none; transition: all 0.3s; resize: vertical;" placeholder="Explain why you're a good fit for this project..."></textarea>
+                                    </div>
                                 </div>
-                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 12px; border: none; font-weight: 700; font-size: 1.1rem;">Submit Proposal</button>
+                                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem; border-radius: 14px; border: none; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 15px -3px rgba(0, 168, 143, 0.25);">Submit Proposal</button>
                             </form>
                         {% endif %}
                     </div>

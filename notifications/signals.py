@@ -29,7 +29,7 @@ def notify_new_message(sender, instance, created, **kwargs):
             user=instance.receiver,
             notification_type='new_message',
             message=f"New message from {instance.sender.username} regarding '{instance.job.title}'",
-            link=f"/chat/{instance.job.id}/"
+            link=f"/chat/{instance.job.id}/{instance.sender.id}/"
         )
 
 @receiver(post_save, sender=Job)

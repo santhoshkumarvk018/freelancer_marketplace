@@ -3,28 +3,70 @@
 {% block title %}Post a Job - FreelanceHub{% endblock %}
 
 {% block content %}
-<div style="max-width: 700px; margin: 5rem auto; padding: 0 1rem;">
-    <div class="glass-card">
-        <h2 style="text-align: center; margin-bottom: 2rem;">Post a New Project</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% for field in form %}
-                <div class="form-group">
-                    <label>{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                        <div style="color: #ff4d4d; font-size: 0.8rem;">{{ field.errors }}</div>
-                    {% endif %}
+<div class="dashboard-container">
+    <aside class="sidebar">
+        <h3>Client Menu</h3>
+        <ul>
+            <li><a href="{% url 'accounts:dashboard' %}"><i class="fas fa-th-large"></i> Overview</a></li>
+            <li><a href="{% url 'jobs:post_job' %}" class="active"><i class="fas fa-plus-circle"></i> Post a Project</a></li>
+            <li><a href="{% url 'jobs:my_jobs' %}"><i class="fas fa-project-diagram"></i> My Projects</a></li>
+            <li><a href="{% url 'accounts:profile_edit' %}"><i class="fas fa-user-cog"></i> Settings</a></li>
+        </ul>
+    </aside>
+    
+    <div class="dashboard-main">
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Post a New Project</h1>
+            <p style="color: var(--text-secondary);">Fill in the details to find the best freelancers for your project.</p>
+        </div>
+
+        <div style="background: white; padding: 3rem; border-radius: 24px; border: 1px solid var(--border-color); max-width: 800px;">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.8rem; font-weight: 700; font-size: 0.95rem; color: var(--secondary-color);">{{ field.label }}</label>
+                        <div class="form-input-container">
+                            {{ field }}
+                        </div>
+                        {% if field.errors %}
+                            <div style="color: #EF4444; font-size: 0.85rem; margin-top: 0.5rem; font-weight: 500;">{{ field.errors }}</div>
+                        {% endif %}
+                        {% if field.help_text %}
+                            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem; line-height: 1.5;">{{ field.help_text|safe }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div style="display: flex; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem; font-weight: 700; border: none;">Publish Project</button>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline" style="padding: 1rem 2.5rem; font-weight: 600;">Cancel</a>
                 </div>
-            {% endfor %}
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Post Job</button>
-        </form>
+            </form>
+        </div>
     </div>
 </div>
 
 <style>
-    textarea.form-control {
-        min-height: 150px;
+    input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        background: #F9FAFB;
+        color: var(--text-primary);
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+    input:focus, textarea:focus {
+        border-color: var(--primary-color);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(0, 168, 143, 0.1);
+    }
+    textarea {
+        min-height: 180px;
+        resize: vertical;
     }
 </style>
 {% endblock %}

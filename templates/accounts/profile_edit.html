@@ -5,34 +5,50 @@
 {% block content %}
 <div class="dashboard-container">
     <aside class="sidebar">
-        <h3>Menu</h3>
+        <h3>Dashboard Menu</h3>
         <ul>
-            <li><a href="{% url 'accounts:dashboard' %}">Overview</a></li>
-            <li><a href="{% url 'accounts:profile_edit' %}" class="active">Edit Profile</a></li>
-            <li><a href="{% url 'jobs:my_jobs' %}">My Projects</a></li>
+            <li><a href="{% url 'accounts:dashboard' %}"><i class="fas fa-th-large"></i> Overview</a></li>
+            <li><a href="{% url 'accounts:profile_edit' %}" class="active"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+            <li><a href="{% url 'bids:my_bids' %}"><i class="fas fa-file-invoice-dollar"></i> My Proposals</a></li>
+            <li><a href="{% url 'accounts:saved_jobs' %}"><i class="fas fa-bookmark"></i> Saved Jobs</a></li>
         </ul>
     </aside>
     
     <div class="dashboard-main">
-        <h2 style="margin-bottom: 2rem;">Edit Your Profile</h2>
-        <div class="glass-card" style="max-width: 600px;">
+        <!-- Back Button -->
+        <div style="margin-bottom: 2rem;">
+            <a href="{% url 'accounts:dashboard' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div style="margin-bottom: 3rem;">
+            <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Edit Profile</h1>
+            <p style="color: var(--text-secondary);">Update your personal information and portfolio.</p>
+        </div>
+
+        <div style="background: white; padding: 3rem; border-radius: 24px; border: 1px solid var(--border-color); max-width: 800px;">
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 {% for field in form %}
-                    <div class="form-group">
-                        <label>{{ field.label }}</label>
-                        {{ field }}
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; margin-bottom: 0.8rem; font-weight: 700; font-size: 0.95rem; color: var(--secondary-color);">{{ field.label }}</label>
+                        <div class="form-input-container">
+                            {{ field }}
+                        </div>
                         {% if field.errors %}
-                            <div style="color: #ff4d4d; font-size: 0.8rem;">{{ field.errors }}</div>
+                            <div style="color: #EF4444; font-size: 0.85rem; margin-top: 0.5rem; font-weight: 500;">{{ field.errors }}</div>
                         {% endif %}
                         {% if field.help_text %}
-                            <small style="color: #aaa; font-size: 0.75rem;">{{ field.help_text }}</small>
+                            <p style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 0.5rem; line-height: 1.5;">{{ field.help_text|safe }}</p>
                         {% endif %}
                     </div>
                 {% endfor %}
-                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-                    <button type="submit" class="btn btn-primary">Save Changes</button>
-                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline">Cancel</a>
+
+                <div style="display: flex; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                    <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem; font-weight: 700; border: none;">Save Changes</button>
+                    <a href="{% url 'accounts:dashboard' %}" class="btn btn-outline" style="padding: 1rem 2.5rem; font-weight: 600;">Cancel</a>
                 </div>
             </form>
         </div>
