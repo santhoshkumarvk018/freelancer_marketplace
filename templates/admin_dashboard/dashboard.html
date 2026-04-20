@@ -10,24 +10,33 @@
             <li><a href="{% url 'admin_dashboard:dashboard' %}" class="active">Overview</a></li>
             <li><a href="{% url 'admin_dashboard:manage_users' %}">Manage Users</a></li>
             <li><a href="{% url 'admin_dashboard:manage_jobs' %}">Manage Jobs</a></li>
+            <li><a href="{% url 'admin_dashboard:manage_bids' %}">Manage Bids</a></li>
             <li><a href="{% url 'admin_dashboard:monitor_messages' %}">Monitor Messages</a></li>
             <li><a href="{% url 'admin_dashboard:monitor_payments' %}">Monitor Payments</a></li>
         </ul>
+        <div class="sidebar-logout">
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </div>
     </aside>
     
     <div class="dashboard-main">
         <h2 style="margin-bottom: 2rem;">Admin Control Center</h2>
         
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-            <div class="glass-card" style="padding: 1.5rem;">
+        <div class="stat-grid">
+            <div class="glass-card p-1-5">
                 <h4>Total Users</h4>
                 <p style="font-size: 2rem; color: var(--primary-color);">{{ total_users }}</p>
             </div>
-            <div class="glass-card" style="padding: 1.5rem;">
+            <div class="glass-card p-1-5">
                 <h4>Total Jobs</h4>
                 <p style="font-size: 2rem; color: #ffcc00;">{{ total_jobs }}</p>
             </div>
-            <div class="glass-card" style="padding: 1.5rem;">
+            <div class="glass-card p-1-5">
                 <h4>Total Bids</h4>
                 <p style="font-size: 2rem; color: #00b6ff;">{{ total_bids }}</p>
             </div>
@@ -60,3 +69,4 @@
     </div>
 </div>
 {% endblock %}
+

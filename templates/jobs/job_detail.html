@@ -9,8 +9,8 @@
         <!-- Left Side: Job Details -->
         <main>
             <!-- Back Button -->
-            <div style="margin-bottom: 2rem;">
-                <a href="{% url 'jobs:browse_jobs' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+            <div class="back-nav">
+                <a href="{% url 'jobs:browse_jobs' %}" class="back-link">
                     <i class="fas fa-arrow-left"></i>
                     Back to Browse
                 </a>
@@ -23,12 +23,12 @@
                         <a href="{% url 'accounts:toggle_save_job' job.id %}" class="save-job-btn {% if job in user.saved_jobs.all %}active{% endif %}" title="{% if job in user.saved_jobs.all %}Remove from saved{% else %}Save for later{% endif %}">
                             <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark" style="font-size: 1.1rem;"></i>
                         </a>
-                        <span style="display: block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}var(--text-secondary){% endif %}; letter-spacing: 0.5px;">
+                        <span class="save-label">
                             {% if job in user.saved_jobs.all %}Saved{% else %}Save{% endif %}
                         </span>
                     </div>
                     <div style="text-align: center;">
-                        <a href="#" id="report-trigger" style="width: 45px; height: 45px; background: #F9FAFB; color: #D1D5DB; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); text-decoration: none; transition: var(--transition);">
+                        <a href="#" id="report-trigger" class="action-icon-btn" aria-label="Report Job">
                             <i class="far fa-flag" style="font-size: 1.1rem;"></i>
                         </a>
                         <span style="display: block; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-top: 0.5rem; color: var(--text-secondary); letter-spacing: 0.5px;">Report</span>
@@ -36,7 +36,7 @@
                 </div>
 
                 <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
-                    <span style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %}; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">{{ job.status }}</span>
+                    <span class="status-badge {% if job.status == 'Open' %}status-open{% elif job.status == 'In Progress' %}status-progress{% else %}status-completed{% endif %}" style="padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.75rem;">{{ job.status }}</span>
                     <span style="color: var(--text-secondary); font-size: 0.9rem;">Posted {{ job.created_at|timesince }} ago</span>
                 </div>
 
@@ -59,7 +59,7 @@
                     </div>
                     <div>
                         <small style="color: var(--text-secondary); display: block; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;">Deadline</small>
-                        <span style="font-size: 1.2rem; font-weight: 600; color: {% if job.remaining_days and job.remaining_days < 3 %}#EF4444{% else %}var(--text-primary){% endif %};">
+                        <span class="{% if job.remaining_days and job.remaining_days < 3 %}text-urgent{% endif %}" style="font-size: 1.2rem; font-weight: 600;">
                             {% if job.end_date %}{{ job.remaining_days }} days left{% else %}No deadline{% endif %}
                         </span>
                     </div>
@@ -152,6 +152,23 @@
                                 </div>
                                 <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem; border-radius: 14px; border: none; font-weight: 700; font-size: 1.1rem; box-shadow: 0 10px 15px -3px rgba(0, 168, 143, 0.25);">Submit Proposal</button>
                             </form>
+                        {% endif %}
+                    </div>
+                {% elif user == job.client %}
+                    <div style="background: white; padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow); margin-bottom: 2rem;">
+                        <h3 style="margin-top: 0; margin-bottom: 1.5rem;">Project Management</h3>
+                        
+                        {% if not job.transaction or job.transaction.status != 'Completed' %}
+                            <p class="text-secondary" style="margin-bottom: 1.5rem;">Secure the project budget for your freelancer.</p>
+                            <a href="{% url 'payments:initiate_payment' job.id %}" class="btn btn-primary w-full" style="padding: 1rem; border-radius: 12px; font-weight: 700; text-align: center; display: block; text-decoration: none;">
+                                <i class="fas fa-credit-card" style="margin-right: 0.5rem;"></i> Pay ₹{{ job.budget }}
+                            </a>
+                        {% else %}
+                            <div style="text-align: center; padding: 1rem; background: #ECFDF5; border-radius: 12px; border: 1px solid #10B981;">
+                                <i class="fas fa-check-circle" style="color: #10B981; font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                                <div style="font-weight: 700; color: #064E3B;">Budget Funded</div>
+                                <div style="font-size: 0.8rem; color: #065F46;">Transaction ID: {{ job.transaction.razorpay_payment_id|default:"Pre-funded" }}</div>
+                            </div>
                         {% endif %}
                     </div>
                 {% endif %}

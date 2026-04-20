@@ -5,13 +5,13 @@
 
 {% block content %}
 <!-- Hero Section -->
-<section class="hero" style="min-height: 40vh; background: #F8FAFC; padding: 4rem 10%;">
+<section class="hero-small">
     <div class="hero-content">
-        <small style="color: var(--primary-color); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">Explore Opportunities</small>
-        <h1 style="font-size: 3rem; margin-top: 1rem;">Browse Jobs</h1>
+        <small class="text-accent">Explore Opportunities</small>
+        <h1 class="mb-1">Browse Jobs</h1>
         <p>Find exciting projects that match your skills and grow your career.</p>
         
-        <form action="." method="get" class="search-box" style="margin-top: 2rem; max-width: 800px;">
+        <form action="." method="get" class="search-box mt-2" style="max-width: 800px;">
             <i class="fas fa-search" style="margin-left: 1rem; color: #9CA3AF;"></i>
             <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Search jobs, skills, or keywords...">
             <button type="submit">Search</button>
@@ -26,8 +26,8 @@
     <!-- Filters Sidebar -->
     <aside class="filters-card">
         <form action="." method="get">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-                <h3 style="margin: 0; font-size: 1.2rem;"><i class="fas fa-filter" style="margin-right: 0.5rem;"></i> Filters</h3>
+            <div class="dashboard-header mb-2">
+                <h3 class="m-0" style="font-size: 1.2rem;"><i class="fas fa-filter" style="margin-right: 0.5rem;"></i> Filters</h3>
                 <a href="{% url 'jobs:browse_jobs' %}" style="font-size: 0.85rem; color: var(--primary-color); text-decoration: none; font-weight: 600;">Clear All</a>
             </div>
 
@@ -37,23 +37,23 @@
             <div class="filter-group">
                 <h4>Budget Range</h4>
                 <div style="display: flex; gap: 0.5rem; align-items: center;">
-                    <input type="number" name="min_budget" value="{{ min_budget|default:'' }}" placeholder="Min" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                    <input type="number" name="min_budget" value="{{ min_budget|default:'' }}" placeholder="Min" aria-label="Minimum Budget" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
                     <span>-</span>
-                    <input type="number" name="max_budget" value="{{ max_budget|default:'' }}" placeholder="Max" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                    <input type="number" name="max_budget" value="{{ max_budget|default:'' }}" placeholder="Max" aria-label="Maximum Budget" style="width: 100%; padding: 0.6rem; border: 1px solid var(--border-color); border-radius: 8px;">
                 </div>
             </div>
 
             <div class="filter-group">
                 <h4>Job Type</h4>
-                <div class="filter-label"><input type="radio" name="job_type" value="Fixed" {% if selected_job_type == 'Fixed' %}checked{% endif %}> Fixed Price</div>
-                <div class="filter-label"><input type="radio" name="job_type" value="Hourly" {% if selected_job_type == 'Hourly' %}checked{% endif %}> Hourly</div>
+                <label class="filter-label"><input type="radio" name="job_type" value="Fixed" {% if selected_job_type == 'Fixed' %}checked{% endif %}> Fixed Price</label>
+                <label class="filter-label"><input type="radio" name="job_type" value="Hourly" {% if selected_job_type == 'Hourly' %}checked{% endif %}> Hourly</label>
             </div>
 
             <div class="filter-group">
                 <h4>Experience Level</h4>
-                <div class="filter-label"><input type="radio" name="experience" value="Entry" {% if selected_experience == 'Entry' %}checked{% endif %}> Entry Level</div>
-                <div class="filter-label"><input type="radio" name="experience" value="Intermediate" {% if selected_experience == 'Intermediate' %}checked{% endif %}> Intermediate</div>
-                <div class="filter-label"><input type="radio" name="experience" value="Expert" {% if selected_experience == 'Expert' %}checked{% endif %}> Expert</div>
+                <label class="filter-label"><input type="radio" name="experience" value="Entry" {% if selected_experience == 'Entry' %}checked{% endif %}> Entry Level</label>
+                <label class="filter-label"><input type="radio" name="experience" value="Intermediate" {% if selected_experience == 'Intermediate' %}checked{% endif %}> Intermediate</label>
+                <label class="filter-label"><input type="radio" name="experience" value="Expert" {% if selected_experience == 'Expert' %}checked{% endif %}> Expert</label>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; border-radius: 12px; border: none; font-weight: 700;">Apply Filters</button>
@@ -66,7 +66,7 @@
             <span style="color: var(--text-secondary); font-weight: 500;">Showing {{ jobs.count }} jobs</span>
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <span style="font-size: 0.9rem; color: var(--text-secondary);">Sort by:</span>
-                <select style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; outline: none;">
+                <select aria-label="Sort jobs" style="padding: 0.5rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.9rem; outline: none;">
                     <option>Newest First</option>
                     <option>Budget: High to Low</option>
                     <option>Budget: Low to High</option>
@@ -83,7 +83,7 @@
                         <a href="{% url 'accounts:toggle_save_job' job.id %}" class="save-job-btn {% if job in user.saved_jobs.all %}active{% endif %}" title="{% if job in user.saved_jobs.all %}Remove from saved{% else %}Save for later{% endif %}">
                             <i class="{% if job in user.saved_jobs.all %}fas{% else %}far{% endif %} fa-bookmark"></i>
                         </a>
-                        <span style="display: block; font-size: 0.6rem; font-weight: 800; text-transform: uppercase; margin-top: 0.4rem; color: {% if job in user.saved_jobs.all %}var(--primary-color){% else %}var(--text-secondary){% endif %}; letter-spacing: 0.5px;">
+                        <span class="save-label">
                             {% if job in user.saved_jobs.all %}Saved{% else %}Save{% endif %}
                         </span>
                     </div>
@@ -91,7 +91,7 @@
 
                     <div class="job-card-header">
                         <div>
-                            <span class="job-type-tag" style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %};">
+                            <span class="job-type-tag status-badge {% if job.status == 'Open' %}status-open{% elif job.status == 'In Progress' %}status-progress{% else %}status-completed{% endif %}">
                                 {{ job.status }}
                             </span>
                             <h3 class="job-card-title">{{ job.title }}</h3>
@@ -108,7 +108,7 @@
                         </div>
                     {% endif %}
 
-                    <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                    <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.6; margin-bottom: 1.5rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
                         {{ job.description }}
                     </p>
 

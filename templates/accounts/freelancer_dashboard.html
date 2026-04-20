@@ -13,34 +13,42 @@
             <li><a href="{% url 'bids:my_bids' %}"><i class="fas fa-file-invoice-dollar"></i> My Proposals</a></li>
             <li><a href="{% url 'accounts:saved_jobs' %}"><i class="fas fa-bookmark"></i> Saved Jobs</a></li>
         </ul>
+        <div class="sidebar-logout">
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </div>
     </aside>
 
     <div class="dashboard-main">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;">
+        <div class="dashboard-header">
             <div>
                 <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Welcome back, {{ user.username }}!</h1>
-                <p style="color: var(--text-secondary);">Here's what's happening with your projects today.</p>
+                <p class="text-secondary">Here's what's happening with your projects today.</p>
             </div>
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 12px; border: none; font-weight: 700;">Find More Work</a>
+            <div class="d-flex" style="gap: 1rem;">
+                <a href="{% url 'jobs:browse_jobs' %}" class="btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 12px; font-weight: 700;">Find More Work</a>
             </div>
         </div>
 
         <!-- Analytics Stats -->
-        <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+        <div class="stat-grid">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Proposals Sent</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--secondary-color);">{{ stats.total_bids }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Jobs Won</div>
                 <div style="font-size: 2rem; font-weight: 800; color: #059669;">{{ stats.jobs_won }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Total Earnings</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--primary-color);">₹{{ stats.total_earnings }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Profile Rating</div>
                 <div style="font-size: 2rem; font-weight: 800; color: #F59E0B;">{{ user.profile.rating }}</div>
             </div>
@@ -61,7 +69,7 @@
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.4rem;">
                                         <h4 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--secondary-color);">{{ bid.job.title }}</h4>
-                                        <span style="background: {% if bid.status == 'Accepted' %}#ECFDF5{% elif bid.status == 'Pending' %}#FFFBEB{% else %}#FEF2F2{% endif %}; color: {% if bid.status == 'Accepted' %}#059669{% elif bid.status == 'Pending' %}#D97706{% else %}#EF4444{% endif %}; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase;">{{ bid.status }}</span>
+                                        <span class="status-badge {% if bid.status == 'Accepted' %}status-open{% elif bid.status == 'Pending' %}status-progress{% else %}status-rejected{% endif %}">{{ bid.status }}</span>
                                     </div>
                                     <div style="font-size: 0.8rem; color: var(--text-secondary);">
                                         Bid Amount: ₹{{ bid.amount }} | Submitted {{ bid.created_at|timesince }} ago

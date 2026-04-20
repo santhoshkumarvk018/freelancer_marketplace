@@ -13,7 +13,7 @@ urlpatterns = [
     path('chat/', include('chat.urls')),
     path('reviews/', include('reviews.urls')),
     path('payments/', include('payments.urls')),
-    path('admin_dashboard/', include('admin_dashboard.urls')),
+    path('admin_dashboard/', include('admin_dashboard.urls', namespace='admin_dashboard')),
 ]
 
 if settings.DEBUG:

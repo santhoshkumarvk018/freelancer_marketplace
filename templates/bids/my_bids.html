@@ -16,8 +16,8 @@
     
     <div class="dashboard-main">
         <!-- Back Button -->
-        <div style="margin-bottom: 2rem;">
-            <a href="{% url 'accounts:dashboard' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+        <div class="back-nav">
+            <a href="{% url 'accounts:dashboard' %}" class="back-link">
                 <i class="fas fa-arrow-left"></i>
                 Back to Dashboard
             </a>
@@ -33,7 +33,7 @@
                 <div class="glass-card">
                     <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
                         <div>
-                            <span style="background: {% if bid.status == 'Pending' %}#FFFBEB{% elif bid.status == 'Accepted' %}#ECFDF5{% else %}#FEF2F2{% endif %}; color: {% if bid.status == 'Pending' %}#D97706{% elif bid.status == 'Accepted' %}#059669{% else %}#EF4444{% endif %}; padding: 0.3rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <span class="status-badge {% if bid.status == 'Pending' %}status-progress{% elif bid.status == 'Accepted' %}status-open{% else %}status-rejected{% endif %}" style="padding: 0.3rem 0.8rem; border-radius: 8px; font-size: 0.75rem;">
                                 {{ bid.status }}
                             </span>
                             <h3 style="font-size: 1.4rem; font-weight: 800; color: var(--secondary-color); margin: 1rem 0 0.5rem;">{{ bid.job.title }}</h3>

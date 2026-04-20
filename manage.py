@@ -3,6 +3,16 @@
 import os
 import sys
 
+# Monkey-patch 'cgi' for Python 3.13+ compatibility
+try:
+    import cgi
+except ImportError:
+    try:
+        import legacy_cgi as cgi
+        sys.modules['cgi'] = cgi
+    except ImportError:
+        pass
+
 
 def main():
     """Run administrative tasks."""

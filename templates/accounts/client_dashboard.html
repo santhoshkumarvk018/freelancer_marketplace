@@ -13,40 +13,48 @@
             <li><a href="{% url 'accounts:profile_edit' %}"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
             <li><a href="{% url 'jobs:my_jobs' %}"><i class="fas fa-list-ul"></i> Manage Jobs</a></li>
         </ul>
+        <div class="sidebar-logout">
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </div>
     </aside>
 
     <div class="dashboard-main">
         <!-- Back Button -->
-        <div style="margin-bottom: 2rem;">
-            <a href="/" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+        <div class="back-nav">
+            <a href="/" class="back-link">
                 <i class="fas fa-arrow-left"></i>
                 Back to Home
             </a>
         </div>
 
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem;">
+        <div class="dashboard-header">
             <div>
                 <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Welcome back, {{ user.username }}!</h1>
-                <p style="color: var(--text-secondary);">Here's what's happening with your projects today.</p>
+                <p class="text-secondary">Here's what's happening with your projects today.</p>
             </div>
-            <a href="{% url 'jobs:post_job' %}" class="btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 12px; border: none; font-weight: 700;">Post a New Project</a>
+            <a href="{% url 'jobs:post_job' %}" class="btn btn-primary" style="padding: 0.8rem 2rem; border-radius: 12px; font-weight: 700;">Post a New Project</a>
         </div>
 
         <!-- Analytics Stats -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+        <div class="stat-grid">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Total Posted</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--secondary-color);">{{ stats.total_jobs }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Active Projects</div>
                 <div style="font-size: 2rem; font-weight: 800; color: #D97706;">{{ stats.active_jobs }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Completed</div>
                 <div style="font-size: 2rem; font-weight: 800; color: #059669;">{{ stats.completed_jobs }}</div>
             </div>
-            <div class="glass-card" style="padding: 1.5rem; text-align: center;">
+            <div class="glass-card text-center p-1-5">
                 <div style="color: var(--text-secondary); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem;">Total Spent</div>
                 <div style="font-size: 2rem; font-weight: 800; color: var(--primary-color);">₹0</div>
             </div>
@@ -67,7 +75,7 @@
                                 <div>
                                     <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.4rem;">
                                         <h4 style="margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--secondary-color);">{{ job.title }}</h4>
-                                        <span style="background: {% if job.status == 'Open' %}#ECFDF5{% elif job.status == 'In Progress' %}#FFFBEB{% else %}#EFF6FF{% endif %}; color: {% if job.status == 'Open' %}#059669{% elif job.status == 'In Progress' %}#D97706{% else %}#2563EB{% endif %}; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase;">{{ job.status }}</span>
+                                        <span class="status-badge {% if job.status == 'Open' %}status-open{% elif job.status == 'In Progress' %}status-progress{% else %}status-completed{% endif %}">{{ job.status }}</span>
                                     </div>
                                     <div style="font-size: 0.8rem; color: var(--text-secondary);">
                                         Budget: ₹{{ job.budget }} | Posted {{ job.created_at|date:"M d, Y" }}

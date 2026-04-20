@@ -3,17 +3,17 @@
 {% block title %}Register - FreelanceHub{% endblock %}
 
 {% block content %}
-<div style="background: #F8FAFC; min-height: 90vh; display: flex; align-items: center; justify-content: center; padding: 4rem 1rem;">
-    <div style="max-width: 500px; width: 100%; background: white; padding: 3.5rem; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); border: 1px solid var(--border-color);">
-        <div style="text-align: center; margin-bottom: 3rem;">
-            <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Create Account</h2>
-            <p style="color: var(--text-secondary);">Join the elite community of freelancers and clients.</p>
+<div class="auth-section">
+    <div class="auth-card" style="max-width: 500px;">
+        <div class="auth-header">
+            <h2>Create Account</h2>
+            <p class="text-secondary">Join the elite community of freelancers and clients.</p>
         </div>
 
         <form method="post">
             {% csrf_token %}
             {% for field in form %}
-                <div style="margin-bottom: 1.5rem;">
+                <div class="mb-1">
                     <label style="display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">{{ field.label }}</label>
                     <div class="form-input-container">
                         {{ field }}
@@ -22,16 +22,16 @@
                         <div style="color: #EF4444; font-size: 0.8rem; margin-top: 0.4rem;">{{ field.errors }}</div>
                     {% endif %}
                     {% if field.help_text %}
-                        <div style="color: var(--text-secondary); font-size: 0.75rem; margin-top: 0.4rem;">{{ field.help_text|safe }}</div>
+                        <div class="text-secondary" style="font-size: 0.75rem; margin-top: 0.4rem;">{{ field.help_text|safe }}</div>
                     {% endif %}
                 </div>
             {% endfor %}
             
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem; border-radius: 14px; font-weight: 700; font-size: 1.1rem; margin-top: 1.5rem; border: none;">Register Now</button>
+            <button type="submit" class="btn btn-primary w-full" style="padding: 1.1rem; border-radius: 14px; font-size: 1.1rem; margin-top: 1.5rem;">Register Now</button>
         </form>
 
-        <div style="text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
-            <p style="color: var(--text-secondary);">Already have an account? <a href="{% url 'accounts:login' %}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Login here</a></p>
+        <div class="auth-footer">
+            <p class="text-secondary">Already have an account? <a href="{% url 'accounts:login' %}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Login here</a></p>
         </div>
     </div>
 </div>

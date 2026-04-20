@@ -3,17 +3,17 @@
 {% block title %}Login - FreelanceHub{% endblock %}
 
 {% block content %}
-<div style="background: #F8FAFC; min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem;">
-    <div style="max-width: 450px; width: 100%; background: white; padding: 3.5rem; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); border: 1px solid var(--border-color);">
-        <div style="text-align: center; margin-bottom: 3rem;">
-            <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Welcome Back</h2>
-            <p style="color: var(--text-secondary);">Log in to your account to continue.</p>
+<div class="auth-section">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p class="text-secondary">Log in to your account to continue.</p>
         </div>
 
         <form method="post">
             {% csrf_token %}
             {% for field in form %}
-                <div style="margin-bottom: 1.5rem;">
+                <div class="mb-1">
                     <label style="display: block; margin-bottom: 0.6rem; font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">{{ field.label }}</label>
                     <div class="form-input-container">
                         {{ field }}
@@ -24,11 +24,11 @@
                 </div>
             {% endfor %}
             
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1.1rem; border-radius: 14px; font-weight: 700; font-size: 1.1rem; margin-top: 1.5rem; border: none;">Login</button>
+            <button type="submit" class="btn btn-primary w-full" style="padding: 1.1rem; border-radius: 14px; font-size: 1.1rem; margin-top: 1.5rem;">Login</button>
         </form>
 
-        <div style="text-align: center; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
-            <p style="color: var(--text-secondary);">Don't have an account? <a href="{% url 'accounts:register' %}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Join now</a></p>
+        <div class="auth-footer">
+            <p class="text-secondary">Don't have an account? <a href="{% url 'accounts:register' %}" style="color: var(--primary-color); font-weight: 700; text-decoration: none;">Join now</a></p>
         </div>
     </div>
 </div>

@@ -15,6 +15,13 @@
     </aside>
     
     <div class="dashboard-main">
+        <!-- Back Button -->
+        <div class="back-nav">
+            <a href="{% url 'accounts:dashboard' %}" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Dashboard
+            </a>
+        </div>
         <div style="margin-bottom: 3rem;">
             <h1 style="font-size: 2.2rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem;">Post a New Project</h1>
             <p style="color: var(--text-secondary);">Fill in the details to find the best freelancers for your project.</p>

@@ -6,11 +6,7 @@
 <div class="dashboard-container">
     <aside class="sidebar">
         <h3>Admin Menu</h3>
-        <ul>
-            <li><a href="{% url 'admin_dashboard:dashboard' %}">Overview</a></li>
-            <li><a href="{% url 'admin_dashboard:manage_users' %}" class="active">Manage Users</a></li>
-            <li><a href="{% url 'admin_dashboard:manage_jobs' %}">Manage Jobs</a></li>
-        </ul>
+        <ul><li><a href="{% url 'admin_dashboard:dashboard' %}">Overview</a></li><li><a href="{% url 'admin_dashboard:manage_users' %}" class="active">Manage Users</a></li><li><a href="{% url 'admin_dashboard:manage_jobs' %}">Manage Jobs</a></li><li><a href="{% url 'admin_dashboard:manage_bids' %}">Manage Bids</a></li><li><a href="{% url 'admin_dashboard:monitor_messages' %}">Monitor Messages</a></li><li><a href="{% url 'admin_dashboard:monitor_payments' %}">Monitor Payments</a></li></ul>
     </aside>
     
     <div class="dashboard-main">
@@ -57,3 +53,4 @@
     </div>
 </div>
 {% endblock %}
+

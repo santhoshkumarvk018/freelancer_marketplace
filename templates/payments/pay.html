@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Complete Payment - FreelanceHub{% endblock %}
+
+{% block content %}
+<div class="auth-section">
+    <div class="auth-card text-center">
+        <!-- Back Button -->
+        <div class="back-nav" style="text-align: left; margin-bottom: 1.5rem;">
+            <a href="{% url 'jobs:job_detail' pk=job.id %}" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Job
+            </a>
+        </div>
+        <div class="auth-header">
+            <i class="fas fa-credit-card payment-icon"></i>
+            <h2>Secure Payment</h2>
+            <p class="text-secondary">Complete your payment for <strong>{{ job.title }}</strong></p>
+        </div>
+
+        <div class="payment-summary">
+            <div class="justify-between d-flex mb-1 align-center">
+                <span class="text-secondary">Amount to Pay</span>
+                <span style="font-weight: 800; font-size: 1.2rem; color: var(--secondary-color);">₹{{ job.budget }}</span>
+            </div>
+        </div>
+
+        <button id="rzp-button1" class="btn btn-primary w-full" style="padding: 1.2rem; border-radius: 16px;">
+            Pay with Razorpay
+        </button>
+
+        <p class="text-secondary mt-1" style="font-size: 0.85rem;">
+            <i class="fas fa-shield-alt" style="margin-right: 0.5rem;"></i> SSL Secure & Encrypted
+        </p>
+    </div>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    var options = {
+        "key": "{{ key_id }}",
+        "amount": "{{ order.amount }}",
+        "currency": "INR",
+        "name": "FreelanceHub",
+        "description": "Payment for {{ job.title }}",
+        "image": "{% static 'images/logo.png' %}",
+        "order_id": "{{ order.id }}",
+        "callback_url": "{% url 'payments:payment_callback' %}",
+        "prefill": {
+            "name": "{{ user.get_full_name }}",
+            "email": "{{ user.email }}",
+            "contact": "{{ user.profile.phone|default:'' }}"
+        },
+        "theme": {
+            "color": "#00B612"
+        }
+    };
+    var rzp1 = new Razorpay(options);
+    document.getElementById('rzp-button1').onclick = function(e){
+        rzp1.open();
+        e.preventDefault();
+    }
+</script>
+{% endblock %}

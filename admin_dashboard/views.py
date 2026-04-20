@@ -56,3 +56,15 @@ def monitor_payments(request):
     from payments.models import Transaction
     transactions = Transaction.objects.all().order_by('-created_at')
     return render(request, 'admin_dashboard/payments.html', {'transactions': transactions})
+
+@user_passes_test(is_admin)
+def manage_bids(request):
+    bids = Bid.objects.select_related('job', 'freelancer', 'job__client').all().order_by('-created_at')
+    return render(request, 'admin_dashboard/manage_bids.html', {'bids': bids})
+
+@user_passes_test(is_admin)
+def delete_bid(request, bid_id):
+    bid = get_object_or_404(Bid, id=bid_id)
+    bid.delete()
+    messages.success(request, "Bid removed successfully.")
+    return redirect('admin_dashboard:manage_bids')

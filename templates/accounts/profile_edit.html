@@ -12,12 +12,20 @@
             <li><a href="{% url 'bids:my_bids' %}"><i class="fas fa-file-invoice-dollar"></i> My Proposals</a></li>
             <li><a href="{% url 'accounts:saved_jobs' %}"><i class="fas fa-bookmark"></i> Saved Jobs</a></li>
         </ul>
+        <div class="sidebar-logout">
+            <form action="{% url 'accounts:logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit" class="sidebar-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </form>
+        </div>
     </aside>
     
     <div class="dashboard-main">
         <!-- Back Button -->
-        <div style="margin-bottom: 2rem;">
-            <a href="{% url 'accounts:dashboard' %}" style="display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-secondary); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition);" onmouseover="this.style.color='var(--primary-color)'; this.style.transform='translateX(-5px)'" onmouseout="this.style.color='var(--text-secondary)'; this.style.transform='translateX(0)'">
+        <div class="back-nav">
+            <a href="{% url 'accounts:dashboard' %}" class="back-link">
                 <i class="fas fa-arrow-left"></i>
                 Back to Dashboard
             </a>
